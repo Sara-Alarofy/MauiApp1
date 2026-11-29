@@ -13,7 +13,9 @@ namespace MauiApp1.Pages
         // هذه هي اول زر يظهر في البداية يحتوي على  جمله "ابدأ الان " ة
         private async void OnStartClicked (object sender, EventArgs e)
         {
-            await DisplayAlert ("Counter Clicked", "You clicked the counter button!", "موافق ");
+            await Navigation.PushAsync(new LoginPage());
+                                                         //مكان الذي تم فبه ربط الصفحة الترحبية  بالصفحة تسجيل الدخول 
+            Application.Current.MainPage = new NavigationPage(new LoginPage());
         }
     }
 }

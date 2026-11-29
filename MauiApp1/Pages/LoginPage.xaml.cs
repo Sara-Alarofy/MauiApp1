@@ -6,6 +6,7 @@ public partial class LoginPage : ContentPage
     public LoginPage()
     {
         InitializeComponent();
+        NavigationPage.SetHasNavigationBar(this, false);
     }
 
     private async void OnBackClicked(object sender, EventArgs e)

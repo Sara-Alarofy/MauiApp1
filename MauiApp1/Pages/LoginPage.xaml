@@ -2,7 +2,6 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiApp1.Pages.LoginPage"
-             Title="تسجيل الدخول"
              BackgroundColor="#F8FAFC"
              FlowDirection="RightToLeft"
              Shell.NavBarIsVisible="False">
@@ -20,7 +19,7 @@
             <VerticalStackLayout Padding="24" Spacing="18" VerticalOptions="Center">
 
                 <!-- زر الرجوع -->
-                <ImageButton Source="back_icon.png"
+                <ImageButton Source="tech11.png"
                              HeightRequest="34"
                              WidthRequest="34"
                              CornerRadius="17"
@@ -63,7 +62,7 @@
                 <!-- حقل كلمة المرور -->
                 <Frame CornerRadius="28" BorderColor="#CBD5E0" BackgroundColor="White" HasShadow="False" Padding="12,6">
                     <Grid ColumnDefinitions="Auto, *, Auto">
-                        <Image Source="lock_icon.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" Margin="8,0" />
+                        <Image Source="eye.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" Margin="8,0" />
                         <Entry x:Name="PasswordEntry"
                                Grid.Column="1"
                                Placeholder="كلمة المرور"
@@ -72,7 +71,7 @@
                                PlaceholderColor="#94A3B8"
                                VerticalOptions="Center" />
                         <ImageButton x:Name="TogglePasswordButton"
-                                     Grid.Column="2"
+                                     Grid.Column="0"
                                      Source="eye_off_icon.png"
                                      WidthRequest="22"
                                      HeightRequest="22"
