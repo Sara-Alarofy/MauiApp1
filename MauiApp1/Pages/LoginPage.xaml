@@ -62,7 +62,7 @@
                 <!-- حقل كلمة المرور -->
                 <Frame CornerRadius="28" BorderColor="#CBD5E0" BackgroundColor="White" HasShadow="False" Padding="12,6">
                     <Grid ColumnDefinitions="Auto, *, Auto">
-                        <Image Source="eye.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" Margin="8,0" />
+                        <Image Source="eye.svg" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" Margin="8,0" />
                         <Entry x:Name="PasswordEntry"
                                Grid.Column="1"
                                Placeholder="كلمة المرور"
@@ -72,11 +72,12 @@
                                VerticalOptions="Center" />
                         <ImageButton x:Name="TogglePasswordButton"
                                      Grid.Column="0"
-                                     Source="eye_off_icon.png"
-                                     WidthRequest="22"
-                                     HeightRequest="22"
+                                     Source="eye.svg"
+                                     WidthRequest="20"
+                                     HeightRequest="20"
                                      BackgroundColor="Transparent"
                                      VerticalOptions="Center"
+                                     HorizontalOptions="End"
                                      Clicked="OnTogglePasswordClicked" />
                     </Grid>
                 </Frame>

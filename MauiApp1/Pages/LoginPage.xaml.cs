@@ -31,6 +31,10 @@ public partial class LoginPage : ContentPage
             await DisplayAlert("تنبيه", "يرجى إدخال البريد الإلكتروني أو رقم الهاتف وكلمة المرور.", "موافق");
             return;
         }
+        if (!userInput.Contains("@"))
+        {
+            await DisplayAlert("موافق", " .@ يرجى ادخال بريد الكتروني صحيح و يحتوي على علامه  ","تنبيه");
+        }
 
         await DisplayAlert("نجاح", "تم التحقق من البيانات بنجاح.", "موافق");
     }
