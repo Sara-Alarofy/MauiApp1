@@ -15,7 +15,7 @@ namespace MauiApp1
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            var window = base.CreateWindow(activationState);
+            var window = base.CreateWindow(activationState); 
 
             window.Created += (s, e) =>
                 Debug.WriteLine("[Lifecycle] Created");

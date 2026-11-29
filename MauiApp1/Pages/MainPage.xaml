@@ -62,7 +62,7 @@
                    LineHeight="1.3"
                    HorizontalOptions="Center" />
 
-            <!-- 5. الزر -->
+            <!-- 5. الزر --> 
             <Button x:Name="StartBtn"
                     Text="ابدأ الآن"
                     FontSize="20"
