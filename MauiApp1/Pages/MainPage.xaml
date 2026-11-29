@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.Pages.MainPage"
+             BackgroundColor="#F8FAFC"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <!-- التموج العلوي -->
+        <Grid Grid.Row="0" HeightRequest="75">
+            <BoxView Color="#00C896" CornerRadius="0,0,180,0" HeightRequest="75" VerticalOptions="Start" />
+            <BoxView Color="#0B2E4E" CornerRadius="0,0,220,0" HeightRequest="55" VerticalOptions="Start" />
+        </Grid>
+
+        <!-- المحتوى الأوسط -->
+        <VerticalStackLayout Grid.Row="1"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="14"
+                             Padding="24">
+
+            <!-- 1. اسم التطبيق -->
+            <Label Text="Technicians"
+                   FontSize="36"
+                   FontAttributes="Bold,Italic"
+                   TextColor="#0B2E4E"
+                   HorizontalOptions="Center" />
+
+            <!-- 2. خط فاصل أخضر -->
+            <BoxView Color="#00C896"
+                     HeightRequest="4"
+                     WidthRequest="140"
+                     CornerRadius="2"
+                     HorizontalOptions="Center" />
+
+            <!-- 3. إطار الصورة -->
+            <Border StrokeShape="RoundRectangle 28"
+                    Stroke="#00C896"
+                    StrokeThickness="2"
+                    BackgroundColor="#FFFFFF"
+                    Padding="8"
+                    HeightRequest="250"
+                    WidthRequest="250"
+                    HorizontalOptions="Center">
+                <Border.Shadow>
+                    <Shadow Brush="#0B2E4E" Offset="0,4" Radius="10" Opacity="0.2" />
+                </Border.Shadow>
+
+                <Image Source="tech11.png"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+
+            <!-- 4. النص العربي -->
+            <Label Text="وراء كل مشكلة حل&#10;و وراء كل حل فني متميز"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#0B2E4E"
+                   HorizontalTextAlignment="Center"
+                   LineHeight="1.3"
+                   HorizontalOptions="Center" />
+
+            <!-- 5. الزر -->
+            <Button x:Name="StartBtn"
+                    Text="ابدأ الآن"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="#FFFFFF"
+                    BackgroundColor="#00C896"
+                    CornerRadius="28"
+                    HeightRequest="56"
+                    WidthRequest="230"
+                    Margin="0,12,0,0"
+                    HorizontalOptions="Center"
+                    Clicked="OnStartClicked" />
+
+        </VerticalStackLayout>
+
+        <!-- التموج السفلي -->
+        <Grid Grid.Row="2" HeightRequest="75">
+            <BoxView Color="#00C896" CornerRadius="180,0,0,0" HeightRequest="75" VerticalOptions="End" />
+            <BoxView Color="#0B2E4E" CornerRadius="220,0,0,0" HeightRequest="55" VerticalOptions="End" />
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
