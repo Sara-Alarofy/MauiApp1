@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiApp1.Models"
+             x:Class="MauiApp1.Pages.HomePage"
+             FlowDirection="RightToLeft"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F8FA"
+             Title="الرئيسية">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+              RowSpacing="16"
+              Padding="0,0,0,24">
+
+            <!-- 1. الهيدر العلوي: الموقع وزر الإشعارات -->
+            <Grid Grid.Row="0"
+                  Padding="16,24,16,20"
+                  ColumnDefinitions="Auto,*,Auto"
+                  BackgroundColor="#0D4F8B">
+
+                <!-- شارة الموقع (بنغازي) -->
+                <Border Grid.Column="0"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        Padding="14,6"
+                        StrokeShape="RoundRectangle 20"
+                        VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="6">
+                        <Image Source="tech11.png" WidthRequest="18" HeightRequest="18" />
+                        <Label Text="بنغازي"
+                               TextColor="#0D4F8B"
+                               FontAttributes="Bold"
+                               FontSize="15"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- زر الإشعارات -->
+                <ImageButton Grid.Column="2"
+                             Source="tech11.png"
+                             WidthRequest="48"
+                             HeightRequest="48"
+                             Padding="10"
+                             BackgroundColor="Transparent"
+                             SemanticProperties.Description="الإشعارات"
+                             Clicked="OnNotificationsClicked" />
+            </Grid>
+
+            <!-- 2. شريط البحث -->
+            <Border Grid.Row="1"
+                    Margin="16,0"
+                    Padding="14,4"
+                    BackgroundColor="White"
+                    Stroke="#D8E1E8"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 26">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Image Source="tech11.png"
+                           WidthRequest="22"
+                           HeightRequest="22"
+                           VerticalOptions="Center" />
+                    <Entry x:Name="SearchEntry"
+                           Grid.Column="1"
+                           Placeholder="ابحث عن خدمة أو فني..."
+                           PlaceholderColor="#7A869A"
+                           TextColor="#172B4D"
+                           ReturnType="Search"
+                           Completed="OnSearchCompleted" />
+                </Grid>
+            </Border>
+
+            <!-- 3. التصنيفات الدائرية (سباكة، نجارة، كهرباء، تكييف وصيانة) -->
+            <Grid Grid.Row="2"
+                  Margin="16,4"
+                  ColumnDefinitions="*,*,*,*"
+                  ColumnSpacing="8">
+
+                <!-- سباكة -->
+                <Grid Grid.Column="0" RowDefinitions="Auto,Auto" RowSpacing="8" BackgroundColor="Transparent">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoryTapped" CommandParameter="سباكة" />
+                    </Grid.GestureRecognizers>
+                    <Border WidthRequest="68" HeightRequest="68" BackgroundColor="#16A085"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 34" HorizontalOptions="Center">
+                        <Image Source="tech11.png" WidthRequest="32" HeightRequest="32" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Grid.Row="1" Text="سباكة" FontAttributes="Bold" FontSize="14" TextColor="#172B4D" HorizontalTextAlignment="Center" />
+                </Grid>
+
+                <!-- نجارة -->
+                <Grid Grid.Column="1" RowDefinitions="Auto,Auto" RowSpacing="8" BackgroundColor="Transparent">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoryTapped" CommandParameter="نجارة" />
+                    </Grid.GestureRecognizers>
+                    <Border WidthRequest="68" HeightRequest="68" BackgroundColor="#16A085"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 34" HorizontalOptions="Center">
+                        <Image Source="tech11.png" WidthRequest="32" HeightRequest="32" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Grid.Row="1" Text="نجارة" FontAttributes="Bold" FontSize="14" TextColor="#172B4D" HorizontalTextAlignment="Center" />
+                </Grid>
+
+                <!-- كهرباء -->
+                <Grid Grid.Column="2" RowDefinitions="Auto,Auto" RowSpacing="8" BackgroundColor="Transparent">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoryTapped" CommandParameter="كهرباء" />
+                    </Grid.GestureRecognizers>
+                    <Border WidthRequest="68" HeightRequest="68" BackgroundColor="#16A085"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 34" HorizontalOptions="Center">
+                        <Image Source="tech11.png" WidthRequest="32" HeightRequest="32" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Grid.Row="1" Text="كهرباء" FontAttributes="Bold" FontSize="14" TextColor="#172B4D" HorizontalTextAlignment="Center" />
+                </Grid>
+
+                <!-- تكييف وصيانة -->
+                <Grid Grid.Column="3" RowDefinitions="Auto,Auto" RowSpacing="8" BackgroundColor="Transparent">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoryTapped" CommandParameter="تكييف وصيانة" />
+                    </Grid.GestureRecognizers>
+                    <Border WidthRequest="68" HeightRequest="68" BackgroundColor="#16A085"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 34" HorizontalOptions="Center">
+                        <Image Source="tech11.png" WidthRequest="32" HeightRequest="32" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Grid.Row="1" Text="تكييف وصيانة" FontAttributes="Bold" FontSize="13" TextColor="#172B4D" HorizontalTextAlignment="Center" />
+                </Grid>
+            </Grid>
+
+            <!-- 4. عنوان قسم الفنيون المميزون -->
+            <Grid Grid.Row="3" Margin="16,4,16,0" ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0"
+                       Text="الفنيون المميزون"
+                       FontSize="19"
+                       FontAttributes="Bold"
+                       TextColor="#172B4D"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Grid.Column="1"
+                       Text="عرض الكل"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="#16A085"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnViewAllTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+            <!-- 5. قائمة الفنيين المميزين (أفقية) -->
+            <CollectionView x:Name="FeaturedTechniciansList"
+                            Grid.Row="4"
+                            HeightRequest="175"
+                            Margin="16,0"
+                            ItemsLayout="HorizontalList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Technician">
+                        <Border WidthRequest="125"
+                                Margin="0,0,10,0"
+                                Padding="10"
+                                BackgroundColor="White"
+                                Stroke="#E6ECF0"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 16">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnTechnicianTapped" />
+                            </Border.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+                                <Border WidthRequest="56" HeightRequest="56" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 28" HorizontalOptions="Center">
+                                    <Image Source="{Binding Avatar}" Aspect="AspectFill" />
+                                </Border>
+                                <Label Grid.Row="1" Text="{Binding Name}" FontAttributes="Bold" FontSize="14"
+                                       TextColor="#172B4D" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                                <Label Grid.Row="2" Text="{Binding Specialty}" FontSize="12"
+                                       TextColor="#5E6C84" HorizontalTextAlignment="Center" />
+                                <HorizontalStackLayout Grid.Row="3" HorizontalOptions="Center" Spacing="4">
+                                    <Label Text="{Binding Rating, StringFormat='{0:F1}'}" FontAttributes="Bold" FontSize="13" TextColor="#172B4D" />
+                                    <Image Source="tech11.png" WidthRequest="14" HeightRequest="14" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- 6. البانر الترويجي السفلي -->
+            <Border Grid.Row="5"
+                    Margin="16,4,16,0"
+                    HeightRequest="95"
+                    BackgroundColor="#0D4F8B"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16">
+                <Grid ColumnDefinitions="Auto,*,Auto" Padding="14,0">
+                    <Border Grid.Column="0" WidthRequest="50" HeightRequest="50" BackgroundColor="White"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 25" VerticalOptions="Center">
+                        <Image Source="tech11.png" WidthRequest="26" HeightRequest="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Grid.Column="1"
+                           Text="خدمات موثوقة&#x0a;بأيدي محترفين"
+                           TextColor="White"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center"
+                           Margin="12,0" />
+                    <Image Grid.Column="2"
+                           Source="tech11.png"
+                           WidthRequest="95"
+                           Aspect="AspectFill" />
+                </Grid>
+            </Border>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>
