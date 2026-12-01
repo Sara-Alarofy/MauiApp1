@@ -10,6 +10,19 @@
     Title="MauiApp1">
 
 
+    <ShellContent
+    Route="Welcome"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False"
+    ContentTemplate="{DataTemplate pages:MainPage}" />
+
+    
+    <ShellContent
+        Route="LoginPage"
+        Shell.NavBarIsVisible="False"
+        Shell.TabBarIsVisible="False"
+        ContentTemplate="{DataTemplate pages:LoginPage}" />
+       
     <!-- ايقونات الشريط السفلي  -->
     <TabBar>
         <ShellContent Title="الرئيسية" Icon="home_icon.png"
