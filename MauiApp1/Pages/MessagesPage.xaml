@@ -2,11 +2,120 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiApp1.Pages.MessagesPage"
-             Title="MessagesPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             Title="الرسائل"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F5F7FA">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+
+        <!-- شريط بحث سريع في المحادثات -->
+        <Border Grid.Row="0"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                Padding="12,4">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="14" />
+            </Border.StrokeShape>
+            <SearchBar x:Name="SearchMessagesBar"
+                       Placeholder="ابحثي عن اسم فني أو رسالة..."
+                       TextChanged="OnSearchTextChanged"
+                       BackgroundColor="Transparent" />
+        </Border>
+
+        <!-- قائمة المحادثات -->
+        <CollectionView Grid.Row="1"
+                        x:Name="MessagesCollection"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="White"
+                            StrokeThickness="0"
+                            Padding="14"
+                            Margin="0,0,0,10">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16" />
+                        </Border.StrokeShape>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+
+                            <!-- أفاتار الفني -->
+                            <Border Grid.Column="0"
+                                    BackgroundColor="#E6F7F2"
+                                    WidthRequest="52"
+                                    HeightRequest="52"
+                                    VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="26" />
+                                </Border.StrokeShape>
+                                <Label Text="{Binding AvatarText}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#243B64"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+
+                            <!-- اسم الفني، التخصص، وآخر رسالة -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding SenderName}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#243B64"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding TimeLabel}"
+                                           FontSize="11"
+                                           TextColor="#6C757D" />
+                                </Grid>
+
+                                <Label Text="{Binding Specialty}"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#20C997" />
+
+                                <Label Text="{Binding LastMessage}"
+                                       FontSize="13"
+                                       TextColor="#495057"
+                                       MaxLines="1"
+                                       LineBreakMode="TailTruncation" />
+                            </VerticalStackLayout>
+                            <!-- عداد غير المقروء وزر فتح المحادثة -->
+                            <VerticalStackLayout Grid.Column="2"
+                                                 Spacing="6"
+                                                 HorizontalOptions="End"
+                                                 VerticalOptions="Center">
+                                <Border BackgroundColor="#20C997"
+                                        StrokeThickness="0"
+                                        Padding="8,2"
+                                        IsVisible="{Binding HasUnread}"
+                                        HorizontalOptions="Center">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Label Text="{Binding UnreadCount}"
+                                           FontSize="11"
+                                           FontAttributes="Bold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center" />
+                                </Border>
+
+                                <Button Text="فتح"
+                                        BackgroundColor="#E6F7F2"
+                                        TextColor="#243B64"
+                                        FontSize="12"
+                                        CornerRadius="10"
+                                        Padding="12,4"
+                                        Clicked="OnOpenChatClicked"
+                                        CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
 </ContentPage>

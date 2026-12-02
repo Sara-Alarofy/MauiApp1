@@ -10,14 +10,14 @@
     Title="MauiApp1">
 
 
-    <ShellContent Title="الصفحة الترحبية "
+    <ShellContent 
 Route="Welcome"
 Shell.NavBarIsVisible="False"
 Shell.TabBarIsVisible="False"
 ContentTemplate="{DataTemplate pages:MainPage}" />
 
 
-    <ShellContent Title="تسجيل الدخول"
+    <ShellContent Title="تسجيل الخروج"
     Route="LoginPage"
     Shell.NavBarIsVisible="False"
     Shell.TabBarIsVisible="False"
