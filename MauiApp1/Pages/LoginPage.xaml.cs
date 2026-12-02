@@ -37,14 +37,12 @@ public partial class LoginPage : ContentPage
         }
 
         await DisplayAlert("نجاح", "تم التحقق من البيانات بنجاح.", "موافق");
-        if (Shell.Current != null)  //هذا الكود الخاص بفتح الصفحات و التنقل بينهن 
-        {
-            await Shell.Current.GoToAsync("//Home");
-        }
-        else
-        {
-            Application.Current.MainPage = new AppShell();
-        }
+
+         //هذا الكود الخاص بفتح الصفحة الرئسية بعد تسجيل دخول صحيح  
+
+        var shell = Application.Current?.MainPage as Shell ?? new AppShell();
+        Application.Current.MainPage = shell;
+        await shell.GoToAsync("//home");
     }
 
     private async void OnForgotPasswordTapped(object sender, TappedEventArgs e)
