@@ -20,7 +20,7 @@
             <VerticalStackLayout Spacing="12">
                 <Grid ColumnDefinitions="*,Auto">
                     <VerticalStackLayout Grid.Column="0" Spacing="2">
-                        <Label Text="أهلاً بكِ في فنيّون"
+                        <Label Text="أهلاً بكِ في منصة الفنيّون"
                                FontSize="20"
                                FontAttributes="Bold"
                                TextColor="White" />
@@ -38,8 +38,10 @@
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="14" />
                         </Border.StrokeShape>
-                        <Label Text="🛠"
-                               FontSize="20"
+                        <Image Source="tech11.png"
+                               WidthRequest="24"
+                               HeightRequest="24"
+                               Aspect="AspectFit"
                                HorizontalOptions="Center"
                                VerticalOptions="Center" />
                     </Border>

@@ -10,20 +10,35 @@
     Title="MauiApp1">
 
 
-    <ShellContent 
+    <ShellContent Title="الرئسية"
 Route="Welcome"
 Shell.NavBarIsVisible="False"
 Shell.TabBarIsVisible="False"
 ContentTemplate="{DataTemplate pages:MainPage}" />
+    
+    
+
+    <ShellContent Title="الحجزات"
+Route="BOOKING"
+Shell.NavBarIsVisible="False"
+Shell.TabBarIsVisible="False"
+ContentTemplate="{DataTemplate pages:BookingItem}" />
 
 
-    <ShellContent Title="تسجيل الخروج"
-    Route="LoginPage"
-    Shell.NavBarIsVisible="False"
-    Shell.TabBarIsVisible="False"
-    ContentTemplate="{DataTemplate pages:LoginPage}" />
+    <ShellContent Title ="الرسائل"
+ Route="Massages"
+ Shell.NavBarIsVisible="False"
+ Shell.TabBarIsVisible="False"
+ ContentTemplate="{DataTemplate pages:MessagesPage}" />
 
     
+    <ShellContent Title="تسجيل الخروج"
+Route="uotputPage"
+Shell.NavBarIsVisible="False"
+Shell.TabBarIsVisible="False"
+ContentTemplate="{DataTemplate pages:LoginPage}" />
+
+
 
     <!-- ايقونات الشريط السفلي  -->
     <TabBar>
